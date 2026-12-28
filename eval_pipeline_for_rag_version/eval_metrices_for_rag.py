@@ -88,10 +88,10 @@ def eval_metrices():
 
         evaluated_result={
             **original_result,
-            "answer_relevancy ":answer_relevancy_score,
-            "correctness ":correctness_score,
-            "faithfullness ":faithfullness_score,
-            "context_relevancy ":context_relevancy_score
+            "answer_relevancy":answer_relevancy_score,
+            "correctness":correctness_score,
+            "faithfulness":faithfullness_score,
+            "context_relevancy":context_relevancy_score
 
         }    
 
