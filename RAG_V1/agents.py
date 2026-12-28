@@ -3,19 +3,27 @@ from dotenv import load_dotenv
 load_dotenv()
 
 
-from tools import collection_info
-from objects import ANSWER
-from prompt import SYSTEM_PROMPT
+from .tools import collection_info
+from .objects import ANSWER
+from .prompt import SYSTEM_PROMPT
 from langchain_groq import ChatGroq
+from langchain_ollama import ChatOllama
 from langchain_core.messages import HumanMessage
 from langchain.agents import create_agent
 
 llm=ChatGroq(
-    model="openai/gpt-oss-20b"
+    model="openai/gpt-oss-120b"
 )
+# llm = ChatOllama(
+#     model="qwen3.5:4b",
+#     temperature=0,
+# )
+
+
 structured_llm = llm.with_structured_output(
     ANSWER,
-    method="json_schema"
+    method="json_schema",
+    # include_raw=True
 )
 
 agent=create_agent(
@@ -36,10 +44,22 @@ def ask(question:str)->dict:
     final_message = result["messages"][-1].content
 
     structured_result = structured_llm.invoke(
-        final_message
+        f"""
+        Convert the following answer into the required structure.
+
+        Answer:
+        {final_message}
+
+        Extract:
+        - answer: The actual answer.
+        - context: The relevant context used to answer.
+        """
     )
 
-    return structured_result
+    return {
+        "answer":structured_result.answer,
+        "context":structured_result.context
+    }
 
-response=ask("what is the revenue model")
-print(response)
+# response=ask("what is the revenue model")
+# print(response)

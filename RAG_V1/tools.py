@@ -1,5 +1,5 @@
 from langchain_community.vectorstores import FAISS
-from vectordb import vectorstore
+from .vectordb import vectorstore
 from langchain.tools import tool
 
 

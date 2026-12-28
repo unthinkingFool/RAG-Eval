@@ -1,5 +1,5 @@
 from langchain_community.embeddings import HuggingFaceEmbeddings
-from file_reader import extract_text_to_chunks
+from .file_reader import extract_text_to_chunks
 from langchain_community.vectorstores import FAISS
 from pathlib import Path
 
@@ -12,12 +12,13 @@ embeddings = HuggingFaceEmbeddings(
         encode_kwargs={"normalize_embeddings": True},  
     )
 
+
 if not db_path.exists():
 
     print("Creating FAISS vector database...")
 
     chunks = extract_text_to_chunks(FILE_PATH)
-
+   
     
     vectorstore = FAISS.from_documents(
         chunks,
@@ -32,6 +33,7 @@ else:
 
     print("Loading existing FAISS vector database...")
 
+    
     vectorstore = FAISS.load_local(
         str(db_path),
         embeddings,
